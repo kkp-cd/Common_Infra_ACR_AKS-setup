@@ -1,0 +1,32 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'Agent'
+
+variables:
+  azureServiceConnection: 'my-app-service-connection' 
+
+steps:
+
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      az account show
+
+- script: terraform init
+  displayName: 'Terraform Init'
+
+- script: terraform plan -var-file="terraform.tfvars" -out=tfplan
+  displayName: 'Terraform Plan'
+
+- script: terraform apply -auto-approve tfplan
+  displayName: 'Terraform Apply'
+
+- script: terraform output -json > tf_outputs.json
+  displayName: 'Capture Terraform Outputs'
