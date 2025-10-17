@@ -1,7 +1,6 @@
 provider "azurerm" {
   features {}
-
-  
+  # Using env vars for auth: ARM_SUBSCRIPTION_ID, ARM_TENANT_ID, ARM_CLIENT_ID, ARM_CLIENT_SECRET
 }
 
 resource "azurerm_resource_group" "rg" {
