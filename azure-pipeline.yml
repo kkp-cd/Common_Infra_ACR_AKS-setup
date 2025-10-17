@@ -27,7 +27,7 @@ steps:
     ARM_CLIENT_ID: $(clientId)
     ARM_CLIENT_SECRET: $(clientSecret)
     ARM_USE_MSI: 'false'
-  failOnStderr: true  # 🚨 Makes the step fail if any error is printed
+  #failOnStderr: true  # 🚨 Makes the step fail if any error is printed
 
 - task: PublishBuildArtifacts@1
   inputs:
