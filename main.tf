@@ -1,5 +1,10 @@
 provider "azurerm" {
   features {}
+
+  tenant_id       = var.tenant_id
+  subscription_id = var.subscription_id
+  client_id       = var.client_id
+  client_secret   = var.client_secret
 }
 
 resource "azurerm_resource_group" "rg" {
@@ -28,7 +33,8 @@ resource "azurerm_kubernetes_cluster" "aks" {
   }
 }
 
-# Uncomment below if ACR exists and you want to assign role
+# Uncomment below if ACR is created and you want AKS to pull images from it
+
 # data "azurerm_container_registry" "acr" {
 #   name                = var.acr_name
 #   resource_group_name = var.acr_resource_group
