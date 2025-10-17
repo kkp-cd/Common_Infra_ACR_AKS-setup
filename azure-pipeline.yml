@@ -14,7 +14,7 @@ steps:
 - task: AzureCLI@2
   inputs:
     azureSubscription: '$(azureServiceConnection)'
-    scriptType: 'bash'
+    scriptType: 'pscore'
     scriptLocation: 'inlineScript'
     inlineScript: |
       az account show
