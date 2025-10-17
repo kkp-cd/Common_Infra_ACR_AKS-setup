@@ -8,16 +8,7 @@ variable "tenant_id" {
   description = "Azure Tenant ID"
 }
 
-variable "client_id" {
-  type        = string
-  description = "Azure Service Principal Client ID"
-}
-
-variable "client_secret" {
-  type        = string
-  sensitive   = true
-  description = "Azure Service Principal Client Secret"
-}
+# Remove client_id and client_secret variables completely because you set them as env vars in pipeline
 
 variable "resource_group_name" {
   type        = string
@@ -54,7 +45,7 @@ variable "vm_size" {
   description = "VM size for the node pool"
 }
 
-# ACR-related variables (optional for later)
+# Optional ACR variables commented out for later use
 
 # variable "acr_name" {
 #   type        = string
