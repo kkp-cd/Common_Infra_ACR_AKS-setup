@@ -4,18 +4,14 @@ trigger:
       - main
 
 pool:
-  name: 'Agent'  # Use your self-hosted agent pool name
+  name: 'Agent'  # Your self-hosted agent pool name
 
 variables:
-  subscriptionId: $(subscriptionId)
-  tenantId: $(tenantId)
-  clientId: $(clientId)
-  clientSecret: $(clientSecret)
+- group: Azdetails  # 👈 This connects your variable group
 
 steps:
-- task: TerraformInstaller@1
-  inputs:
-    terraformVersion: '1.5.6'
+- script: terraform -version
+  displayName: 'Check Terraform Version'
 
 - script: terraform init
   displayName: 'Terraform Init'
@@ -42,7 +38,7 @@ steps:
     ARM_CLIENT_SECRET: $(clientSecret)
 
 - script: terraform output -json > tf_outputs.json
-  displayName: 'Capture Outputs'
+  displayName: 'Capture Terraform Outputs'
   env:
     ARM_SUBSCRIPTION_ID: $(subscriptionId)
     ARM_TENANT_ID: $(tenantId)
