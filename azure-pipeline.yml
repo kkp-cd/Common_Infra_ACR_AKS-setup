@@ -7,34 +7,32 @@ pool:
   name: 'Agent'  # Replace with your actual self-hosted agent pool name
 
 variables:
-  - group: Azdetails  # Secure variable group with Azure credentials (clientId, clientSecret, etc.)
-
-env:
-  ARM_SUBSCRIPTION_ID: $(subscriptionId)
-  ARM_TENANT_ID: $(tenantId)
-  ARM_CLIENT_ID: $(clientId)
-  ARM_CLIENT_SECRET: $(clientSecret)
+  - group: Azdetails  # Ensure this group contains the 4 Azure creds
 
 steps:
-  - script: terraform -version
-    displayName: 'Check Terraform Version'
-
-  - script: terraform init
-    displayName: 'Terraform Init'
-
   - script: |
-      terraform plan \
-        -var-file="terraform.tfvars" \
-        -out=tfplan
-    displayName: 'Terraform Plan'
+      echo "Setting up Azure environment variables..."
 
-  - script: terraform apply -auto-approve tfplan
-    displayName: 'Terraform Apply'
+      export ARM_SUBSCRIPTION_ID=$(subscriptionId)
+      export ARM_TENANT_ID=$(tenantId)
+      export ARM_CLIENT_ID=$(clientId)
+      export ARM_CLIENT_SECRET=$(clientSecret)
 
-  - script: |
-      echo "Saving Terraform Outputs to tf_outputs.json"
+      echo "Checking Terraform version..."
+      terraform -version
+
+      echo "Running terraform init..."
+      terraform init
+
+      echo "Running terraform plan..."
+      terraform plan -var-file="terraform.tfvars" -out=tfplan
+
+      echo "Applying Terraform plan..."
+      terraform apply -auto-approve tfplan
+
+      echo "Capturing Terraform outputs..."
       terraform output -json > tf_outputs.json
-    displayName: 'Capture Terraform Outputs'
+    displayName: 'Run Terraform with Azure Environment Variables'
 
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Terraform Output as Artifact'
