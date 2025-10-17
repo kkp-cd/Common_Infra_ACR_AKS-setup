@@ -11,5 +11,5 @@ output "aks_kube_config" {
   sensitive = true
 }
 
-}
+
 
