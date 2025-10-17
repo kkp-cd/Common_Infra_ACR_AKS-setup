@@ -4,27 +4,30 @@ trigger:
       - main
 
 pool:
-  name: 'Agent'   # Replace with your agent pool name
+  name: 'Agent'   # Your agent pool
 
 variables:
-  - group: Azdetails  # Must contain subscriptionId, tenantId, clientId, clientSecret
+  - group: Azdetails  # Contains subscriptionId, tenantId, clientId, clientSecret
 
 steps:
+- checkout: self
+
 - script: |
-    set -e
+    echo "Running Terraform..."
+    set -e  # Fail if any command fails
+
     terraform init
     terraform plan -var-file="terraform.tfvars" -out=tfplan
     terraform apply -auto-approve tfplan
     terraform output -json > tf_outputs.json
   displayName: 'Run Terraform'
-
-  # Pass the Azure credentials as env vars for this script step
   env:
     ARM_SUBSCRIPTION_ID: $(subscriptionId)
     ARM_TENANT_ID: $(tenantId)
     ARM_CLIENT_ID: $(clientId)
     ARM_CLIENT_SECRET: $(clientSecret)
-    ARM_USE_MSI: 'false'  # Disable Managed Identity fallback
+    ARM_USE_MSI: 'false'
+  failOnStderr: true  # 🚨 Makes the step fail if any error is printed
 
 - task: PublishBuildArtifacts@1
   inputs:
