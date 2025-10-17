@@ -1,49 +1,67 @@
-variable "location" {
-  description = "Azure region to deploy resources"
+variable "subscription_id" {
   type        = string
-  default     = "East US"
+  description = "Azure Subscription ID"
+}
+
+variable "tenant_id" {
+  type        = string
+  description = "Azure Tenant ID"
+}
+
+variable "client_id" {
+  type        = string
+  description = "Azure Service Principal Client ID"
+}
+
+variable "client_secret" {
+  type        = string
+  sensitive   = true
+  description = "Azure Service Principal Client Secret"
 }
 
 variable "resource_group_name" {
-  description = "Name of the Azure resource group"
   type        = string
+  description = "Name of the resource group"
+}
+
+variable "location" {
+  type        = string
+  description = "Azure region for the resources"
 }
 
 variable "aks_name" {
-  description = "Name of the AKS cluster"
   type        = string
+  description = "AKS cluster name"
 }
 
 variable "aks_dns_prefix" {
-  description = "DNS prefix for AKS"
   type        = string
+  description = "DNS prefix for the AKS cluster"
 }
 
 variable "node_pool_name" {
-  description = "Node pool name for AKS"
   type        = string
-  default     = "default"
+  description = "Name of the AKS node pool"
 }
 
 variable "node_count" {
-  description = "Number of AKS nodes"
   type        = number
-  default     = 2
+  description = "Number of nodes in the node pool"
 }
 
 variable "vm_size" {
-  description = "VM size for AKS nodes"
   type        = string
-  default     = "Standard_DS2_v2"
+  description = "VM size for the node pool"
 }
 
-# Optional: if you plan to use ACR later
+# ACR-related variables (optional for later)
+
 # variable "acr_name" {
-#   description = "Name of the existing ACR"
 #   type        = string
+#   description = "Name of the Azure Container Registry"
 # }
 
 # variable "acr_resource_group" {
-#   description = "Resource group of the existing ACR"
 #   type        = string
+#   description = "Resource group name where ACR is located"
 # }
