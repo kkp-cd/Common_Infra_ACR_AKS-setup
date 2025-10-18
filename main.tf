@@ -24,7 +24,7 @@ data "azurerm_resource_group" "rg" {
   name = "krishna-kiran"
 }
 
-Azure Container Registry
+#Azure Container Registry
 resource "azurerm_container_registry" "acr" {
   name                = var.acr_name
   resource_group_name = data.azurerm_resource_group.rg.name
