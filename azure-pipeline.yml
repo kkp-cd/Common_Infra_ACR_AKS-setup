@@ -4,6 +4,9 @@ trigger:
 pool:
   name: kiran_agent
 
+#variables:
+#- group: TerraformSecrets
+
 steps:
 - task: AzureCLI@2
   displayName: 'Terraform Init, Plan, Apply'
@@ -14,18 +17,17 @@ steps:
     inlineScript: |
       set -e
 
-      echo "Current directory: $(pwd)"
-      echo "Listing files:"
-      ls -la
+      echo "🔐 Setting Terraform environment variables from Key Vault..."
+      export ARM_CLIENT_ID="b2fdce17-445e-417e-863a-a37c02dbee63"
+      export ARM_CLIENT_SECRET="saM8Q~AZ3ouT__JT4CG3LEw.8m~QPPsbLUf.Cb-O"
+      export ARM_SUBSCRIPTION_ID="4733385e-ac73-405b-8349-e777e3a42950"
+      export ARM_TENANT_ID="d09123ef-80a4-451a-b814-f62c30d439f8"
 
-      # Uncomment if your .tf files are in a subfolder
-      # cd terraform
-
-      echo "Initializing Terraform backend..."
-      terraform init 
-
-      echo "Running Terraform plan..."
+      terraform init
       terraform plan -out=tfplan
-
-      echo "Applying Terraform changes..."
       terraform apply -auto-approve tfplan
+
+#      export ARM_CLIENT_ID=$(terraform-client-id)
+#      export ARM_CLIENT_SECRET=$(terraform-client-secret)
+#      export ARM_SUBSCRIPTION_ID=$(terraform-subscription-id)
+#      export ARM_TENANT_ID=$(terraform-tenant-id)
