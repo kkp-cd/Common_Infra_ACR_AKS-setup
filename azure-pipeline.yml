@@ -2,7 +2,7 @@ trigger:
 - none
 
 pool:
-  vmImage: kiran_agent
+  name: kiran_agent
 
 steps:
 - task: AzureCLI@2
