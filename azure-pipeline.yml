@@ -4,26 +4,38 @@ trigger:
 pool:
   name: kiran_agent
 
+variables:
+  terraformStateKey: 'infra.terraform.tfstate'
+  terraformStorageRG: 'krishna-kiran'
+  terraformStorageAccount: 'tfstateaksacr'
+  terraformContainer: 'aksacrtfstate'
+
 steps:
-- task: AzureCLI@2 #sets environment variables by taking from service connection
+- task: AzureCLI@2
   displayName: 'Terraform Init, Plan, Apply'
   inputs:
-    azureSubscription: 'krishan-kiran-sc'   # Your actual service connection name
+    azureSubscription: 'krishan-kiran-sc'
     scriptType: 'bash'
     scriptLocation: 'inlineScript'
     inlineScript: |
       set -e
-      #cd terraform
 
-      echo "Initializing Terraform backend..."
+      echo "🔍 Current directory: $(pwd)"
+      echo "📁 Listing files:"
+      ls -la
+
+      # Uncomment if your .tf files are in a subfolder
+      # cd terraform
+
+      echo "🚀 Initializing Terraform backend..."
       terraform init \
-        -backend-config="resource_group_name=krishna-kiran" \
-        -backend-config="storage_account_name=tfstateaksacr" \
-        -backend-config="container_name=aksacrtfstate" \
-        -backend-config="key=infra.terraform.tfstate"
+        -backend-config="resource_group_name=${terraformStorageRG}" \
+        -backend-config="storage_account_name=${terraformStorageAccount}" \
+        -backend-config="container_name=${terraformContainer}" \
+        -backend-config="key=${terraformStateKey}"
 
-      echo "Planning..."
+      echo "🧪 Running Terraform plan..."
       terraform plan -out=tfplan
 
-      echo "Applying..."
+      echo "✅ Applying Terraform changes..."
       terraform apply -auto-approve tfplan
