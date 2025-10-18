@@ -6,6 +6,7 @@ terraform {
     storage_account_name = "tfstateaksacr"       # Existing storage account
     container_name       = "aksacrtfstate"      # Existing container
     key                  = "infra.terraform.tfstate"
+    use_azuread_auth     = true
   }
 
   required_providers {
