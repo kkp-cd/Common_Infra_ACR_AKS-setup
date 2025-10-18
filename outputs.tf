@@ -14,5 +14,5 @@ output "aks_kube_config" {
 
 
 output "acr_login_server" {
-  value = data.azurerm_container_registry.acr.login_server
+  value = azurerm_container_registry.acr.login_server
 }
