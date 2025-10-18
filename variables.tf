@@ -34,10 +34,10 @@ variable "vm_size" {
 }
 
 # Optional: ACR-related variables for future use
-# variable "acr_name" {
-#   type        = string
-#   description = "Name of the Azure Container Registry"
-# }
+variable "acr_name" {
+  type        = string
+  description = "Name of the Azure Container Registry"
+}
 
 # variable "acr_resource_group" {
 #   type        = string
