@@ -29,31 +29,12 @@ data "azurerm_container_registry" "acr" {
   resource_group_name = data.azurerm_resource_group.rg.name
 }
 
-# Resource Group
-#resource "azurerm_resource_group" "rg" {
- # name     = "krishna-kiran"  # Existing RG
-  #location = var.location
-  # If you want Terraform to create a new RG, uncomment below:
-  # name     = var.resource_group_name
-#}
-
-# Azure Container Registry
-#resource "azurerm_container_registry" "acr" {
-#  name                = "myacrkrishnakiran"       # Existing ACR
-#  resource_group_name = azurerm_resource_group.rg.name
-#  location            = azurerm_resource_group.rg.location
-#  sku                 = "Basic"
-#  admin_enabled       = true
-
-  # If you want Terraform to create a new ACR, uncomment below:
-  # name = var.acr_name
-#}
 
 # AKS Cluster
 resource "azurerm_kubernetes_cluster" "aks" {
   name                = var.aks_name
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
+  location            = data.azurerm_resource_group.rg.location
+  resource_group_name = data.azurerm_resource_group.rg.name
   dns_prefix          = var.aks_dns_prefix
 
    default_node_pool {
@@ -82,4 +63,23 @@ resource "azurerm_role_assignment" "aks_acr_pull" {
 }
 
 
+# Resource Group
+#resource "azurerm_resource_group" "rg" {
+ # name     = "krishna-kiran"  # Existing RG
+  #location = var.location
+  # If you want Terraform to create a new RG, uncomment below:
+  # name     = var.resource_group_name
+#}
+
+# Azure Container Registry
+#resource "azurerm_container_registry" "acr" {
+#  name                = "myacrkrishnakiran"       # Existing ACR
+#  resource_group_name = azurerm_resource_group.rg.name
+#  location            = azurerm_resource_group.rg.location
+#  sku                 = "Basic"
+#  admin_enabled       = true
+
+  # If you want Terraform to create a new ACR, uncomment below:
+  # name = var.acr_name
+#}
 
