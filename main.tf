@@ -20,10 +20,14 @@ provider "azurerm" {
   features {}
 }
 
+data "azurerm_resource_group" "rg" {
+  name = "krishna-kiran"
+}
+
 # Resource Group
-resource "azurerm_resource_group" "rg" {
-  name     = "krishna-kiran"  # Existing RG
-  location = var.location
+#resource "azurerm_resource_group" "rg" {
+ # name     = "krishna-kiran"  # Existing RG
+  #location = var.location
   # If you want Terraform to create a new RG, uncomment below:
   # name     = var.resource_group_name
 }
