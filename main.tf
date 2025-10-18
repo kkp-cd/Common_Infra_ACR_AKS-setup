@@ -54,7 +54,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   node_resource_group = "krishna-kiran-node"
 
   depends_on = [
-  data.azurerm_container_registry.acr
+  azurerm_container_registry.acr
   ]
 }
 
