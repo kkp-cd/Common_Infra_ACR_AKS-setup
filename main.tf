@@ -24,11 +24,14 @@ data "azurerm_resource_group" "rg" {
   name = "krishna-kiran"
 }
 
-data "azurerm_container_registry" "acr" {
-  name                = "myacrkrishnakiran"
+Azure Container Registry
+resource "azurerm_container_registry" "acr" {
+  name                = var.acr_name
   resource_group_name = data.azurerm_resource_group.rg.name
-}
-
+  location            = data.azurerm_resource_group.rg.location
+  sku                 = "Basic"
+  admin_enabled       = true
+ }
 
 # AKS Cluster
 resource "azurerm_kubernetes_cluster" "aks" {
@@ -59,7 +62,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
 resource "azurerm_role_assignment" "aks_acr_pull" {
   principal_id         = azurerm_kubernetes_cluster.aks.kubelet_identity[0].object_id
   role_definition_name = "AcrPull"
-  scope = data.azurerm_container_registry.acr.id
+  scope = azurerm_container_registry.acr.id
 }
 
 
@@ -71,15 +74,4 @@ resource "azurerm_role_assignment" "aks_acr_pull" {
   # name     = var.resource_group_name
 #}
 
-# Azure Container Registry
-#resource "azurerm_container_registry" "acr" {
-#  name                = "myacrkrishnakiran"       # Existing ACR
-#  resource_group_name = azurerm_resource_group.rg.name
-#  location            = azurerm_resource_group.rg.location
-#  sku                 = "Basic"
-#  admin_enabled       = true
-
-  # If you want Terraform to create a new ACR, uncomment below:
-  # name = var.acr_name
-#}
 
