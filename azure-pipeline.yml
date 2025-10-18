@@ -5,7 +5,7 @@ pool:
   name: kiran_agent
 
 steps:
-- task: AzureCLI@2
+- task: AzureCLI@2 #sets environment variables by taking from service connection
   displayName: 'Terraform Init, Plan, Apply'
   inputs:
     azureSubscription: 'krishan-kiran-sc'   # Your actual service connection name
