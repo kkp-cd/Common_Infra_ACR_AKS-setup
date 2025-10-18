@@ -17,8 +17,6 @@ terraform {
 
 provider "azurerm" {
   features {}
-    # This tells Terraform to use the Azure CLI authentication context
-  use_azure_cli = true
 }
 
 # Resource Group
