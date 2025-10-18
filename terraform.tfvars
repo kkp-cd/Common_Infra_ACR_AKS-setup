@@ -7,5 +7,5 @@ node_count          = 2
 vm_size             = "Standard_D2s_v3"
 
 # ACR vars (used later)
-acr_name            = "krishna-kiran-acr2"
+acr_name            = "myacrkrishnakiran2"
 # acr_resource_group  = "acr-resource-group"
