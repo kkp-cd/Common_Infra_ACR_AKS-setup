@@ -14,11 +14,13 @@ steps:
     inlineScript: |
       set -e
       #cd terraform
+
       echo "Initializing Terraform backend..."
-terraform init -backend-config="resource_group_name=krishna-kiran" \
-               -backend-config="storage_account_name=tfstateaksacr" \
-               -backend-config="container_name=aksacrtfstate" \
-               -backend-config="key=infra.terraform.tfstate"
+      terraform init \
+        -backend-config="resource_group_name=krishna-kiran" \
+        -backend-config="storage_account_name=tfstateaksacr" \
+        -backend-config="container_name=aksacrtfstate" \
+        -backend-config="key=infra.terraform.tfstate"
 
       echo "Planning..."
       terraform plan -out=tfplan
