@@ -1,6 +1,6 @@
 variable "resource_group_name" {
   type        = string
- description = "Name of the resource group"
+  description = "Name of the resource group"
 }
 
 variable "location" {
@@ -33,13 +33,12 @@ variable "vm_size" {
   description = "VM size for the node pool"
 }
 
-#Optional: ACR-related variables for future use
 variable "acr_name" {
-   type        = string
-   description = "Name of the Azure Container Registry"
- }
+  type        = string
+  description = "Name of the Azure Container Registry"
+}
 
- variable "acr_resource_group" {
-   type        = string
-   description = "Resource group name where ACR is located"
- }
+variable "acr_resource_group" {
+  type        = string
+  description = "Resource group name where ACR is located"
+}
