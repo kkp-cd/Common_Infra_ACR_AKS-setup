@@ -5,6 +5,6 @@
 #node_pool_name      = "default"
 #node_count          = 2
 #vm_size             = "Standard_DC2s_v3"
- ACR vars (used later)
+# ACR vars (used later)
  acr_name            = "tfstateaksacr"
  acr_resource_group  = "krishna-kiran"
