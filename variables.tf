@@ -33,7 +33,7 @@
 #  description = "VM size for the node pool"
 #}
 
-Optional: ACR-related variables for future use
+#Optional: ACR-related variables for future use
 variable "acr_name" {
    type        = string
    description = "Name of the Azure Container Registry"
