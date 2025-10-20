@@ -21,7 +21,7 @@ resource "azurerm_resource_group" "rg" {
   location = var.location
   # If you want Terraform to create a new RG, uncomment below:
   name     = var.resource_group_name
-#}
+}
 
 
 #data "azurerm_resource_group" "rg" {
