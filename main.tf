@@ -83,4 +83,42 @@ resource "azurerm_role_assignment" "aks_acr_pull" {
   # name     = var.resource_group_name
 #}
 
+# Key-vault setup
 
+resource "azurerm_key_vault" "kv" {
+  name                        = "kv-proj-${random_string.suffix.result}"
+  location                    = var.azurerm_resource_group.rg.location
+  resource_group_name         = var.azurerm_resource_group.rg.name
+  tenant_id                   = data.azurerm_client_config.current.tenant_id
+  sku_name                    = "standard"
+  soft_delete_enabled         = true
+  purge_protection_enabled    = true
+
+  access_policy {
+    tenant_id = data.azurerm_client_config.current.tenant_id
+    object_id = data.azurerm_client_config.current.object_id
+
+    key_permissions = [
+      "get",
+      "list",
+      "create",
+      "delete"
+    ]
+
+    secret_permissions = [
+      "get",
+      "list",
+      "set",
+      "delete"
+    ]
+  }
+
+}
+
+data "azurerm_client_config" "current" {}
+
+resource "random_string" "suffix" {
+  length  = 6
+  upper   = false
+  special = false
+}
