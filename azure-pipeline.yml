@@ -2,7 +2,7 @@ trigger: none
 
 # Define the build agent pool
 pool:
-  name: "Sachin_agent"
+  name: Azure_Project_VM
 
 # Global variables
 variables:
