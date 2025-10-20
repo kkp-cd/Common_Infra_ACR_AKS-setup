@@ -31,8 +31,8 @@ resource "azurerm_resource_group" "rg" {
 #Azure Container Registry
 resource "azurerm_container_registry" "acr" {
   name                = var.acr_name
-  resource_group_name = var.azurerm_resource_group.rg.name
-  location            = var.azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
   sku                 = "Basic"
   admin_enabled       = true
  }
@@ -40,8 +40,8 @@ resource "azurerm_container_registry" "acr" {
 # AKS Cluster
 resource "azurerm_kubernetes_cluster" "aks" {
   name                = var.aks_name
-  location            = var.azurerm_resource_group.rg.location
-  resource_group_name = var.azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
   dns_prefix          = var.aks_dns_prefix
 
    default_node_pool {
@@ -82,8 +82,8 @@ resource "azurerm_role_assignment" "aks_acr_pull" {
 
 resource "azurerm_key_vault" "kv" {
   name                        = "kv-proj-${random_string.suffix.result}"
-  location                    = var.azurerm_resource_group.rg.location
-  resource_group_name         = var.azurerm_resource_group.rg.name
+  location                    = azurerm_resource_group.rg.location
+  resource_group_name         = azurerm_resource_group.rg.name
   tenant_id                   = data.azurerm_client_config.current.tenant_id
   sku_name                    = "standard"
   soft_delete_enabled         = true
