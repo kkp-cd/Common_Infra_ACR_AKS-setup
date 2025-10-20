@@ -2,11 +2,6 @@ terraform {
   required_version = ">= 1.5.0"
 
   backend "azurerm" {
-    resource_group_name  = "krishna-kiran"       # Existing RG for backend
-    storage_account_name = "tfstateaksacr"       # Existing storage account
-    container_name       = "aksacrtfstate"      # Existing container
-    key                  = "sacinfra.terraform.tfstate"
-    use_azuread_auth     = true
   }
 
   required_providers {
