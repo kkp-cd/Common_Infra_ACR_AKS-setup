@@ -11,7 +11,7 @@ variables:
   vmName: 'ProjectVM'
   storageAccount: 'tfstateaksacr'
   containerName: 'aksacrtfstate'
-  tfstateKey: 'teransi.terraform.tfstate'
+  tfstateKey: 'sacinfra.terraform.tfstate'
 
 # STAGE 1: TERRAFORM DEPLOYMENT
 
