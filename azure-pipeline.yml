@@ -7,8 +7,6 @@ pool:
 # Global variables
 variables:
   azureServiceConnection: 'krishan-kiran-sc'
-  resourceGroup: 'Java-Reac-Project'
-  vmName: 'ProjectVM'
   storageAccount: 'tfstateaksacr'
   containerName: 'aksacrtfstate'
   tfstateKey: 'sacinfra.terraform.tfstate'
