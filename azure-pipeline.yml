@@ -14,7 +14,7 @@ steps:
 
 - script: |
     echo "Running Terraform..."
-    set -e  # Fail if any command fails
+    set -e  
 
     terraform init
     terraform plan -var-file="terraform.tfvars" -out=tfplan
